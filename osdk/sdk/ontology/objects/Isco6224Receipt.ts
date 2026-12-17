@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorProfile } from './OperatorProfile.js';
-import type { EquipmentItem } from './EquipmentItem.js';
-import type { ComplianceConcern } from './ComplianceConcern.js';
+import type { Isco6224SchemeEntry } from './Isco6224SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HarvestRecord {
+export namespace Isco6224Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'harvestDate'
-    | 'isVerified'
-    | 'locationLat'
-    | 'locationLon'
-    | 'quantity'
-    | 'speciesCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly harvestRecord: $SingleLinkAccessor<ComplianceConcern>;
-    readonly harvestRecords: OperatorProfile.ObjectSet;
-    readonly harvestRecordsViaEquipmentUsedInHarvest: EquipmentItem.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6224SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace HarvestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,39 +70,39 @@ export namespace HarvestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HarvestDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly harvestDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LocationLat'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly locationLat: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LocationLon'
+     *   display name: 'RootCid'
      */
-    readonly locationLon: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'SchemeEntryId'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpeciesCode'
+     *   display name: 'StorageBackend'
      */
-    readonly speciesCode: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace HarvestRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HarvestRecord, HarvestRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6224Receipt, Isco6224Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestRecord.Props = keyof HarvestRecord.Props,
-  > = $Osdk.Instance<HarvestRecord, OPTIONS, K>;
+    K extends keyof Isco6224Receipt.Props = keyof Isco6224Receipt.Props,
+  > = $Osdk.Instance<Isco6224Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestRecord.Props = keyof HarvestRecord.Props,
+    K extends keyof Isco6224Receipt.Props = keyof Isco6224Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HarvestRecord extends $ObjectTypeDefinition {
+export interface Isco6224Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HarvestRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6224Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HarvestRecord.ObjectSet;
-    props: HarvestRecord.Props;
-    linksType: HarvestRecord.Links;
-    strictProps: HarvestRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HarvestRecord';
-    description: 'A logged record of a catch or harvest event by a hunter/trapper, including species, location, and quantity data. This is a logistics record only — no harvest-timing decision author';
-    displayName: 'Harvest Record';
+    objectSet: Isco6224Receipt.ObjectSet;
+    props: Isco6224Receipt.Props;
+    linksType: Isco6224Receipt.Links;
+    strictProps: Isco6224Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6224Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6224.';
+    displayName: 'ISCO-6224 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +160,24 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      harvestRecord: $ObjectMetadata.Link<ComplianceConcern, false>;
-      harvestRecords: $ObjectMetadata.Link<OperatorProfile, true>;
-      harvestRecordsViaEquipmentUsedInHarvest: $ObjectMetadata.Link<EquipmentItem, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco6224SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,39 +205,39 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HarvestDate'
+       *   display name: 'OntologyVerificationState'
        */
-      harvestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'ReceiptId'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocationLat'
+       *   display name: 'RepositoryAnchorId'
        */
-      locationLat: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocationLon'
+       *   display name: 'RootCid'
        */
-      locationLon: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'SchemeEntryId'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpeciesCode'
+       *   display name: 'StorageBackend'
        */
-      speciesCode: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HarvestRecord';
+    rid: 'ri.Isco6224Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HarvestRecord = {
+export const Isco6224Receipt = {
   type: 'object',
-  apiName: 'HarvestRecord',
+  apiName: 'Isco6224Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HarvestRecord',
+    rid: 'ri.Isco6224Receipt',
   },
-} satisfies HarvestRecord & { internalDoNotUseMetadata: { rid: string } } as HarvestRecord;
+} satisfies Isco6224Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6224Receipt;

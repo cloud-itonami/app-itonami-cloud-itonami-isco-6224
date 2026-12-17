@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-6224" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-622-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.huntingtrappinglogisticscoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco6224" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco6224" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Hunting & Trapping Logistics Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governor-gated ontology for ISCO-08 6224 (Hunters and Trappers) logistics coordination, covering harvest records, equipment maintenance, supply procurement, and compliance tracking without weapon-firi" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/hunting-trapping-logistics-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-6224 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-6224: cloud-itonami-isco-6224" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco6224ToRepositoryAnchor",
+    "fromObject": "Isco6224SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco6224ToCanonicalParent",
+    "fromObject": "Isco6224SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-6224-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "HarvestRecord": "entityId",
-  "EquipmentItem": "entityId",
-  "SupplyProcurement": "entityId",
-  "ComplianceConcern": "entityId",
-  "GovernorPolicy": "entityId",
-  "OperatorProfile": "entityId"
+  "Isco6224SchemeEntry": "schemeEntryId",
+  "Isco6224ConceptNode": "conceptNodeId",
+  "Isco6224CrosswalkEdge": "crosswalkEdgeId",
+  "Isco6224Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-harvest-record": {
-    "objectType": "HarvestRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco6224SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-equipment-operation": {
-    "objectType": "EquipmentItem",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco6224ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-compliance-concern": {
-    "objectType": "ComplianceConcern",
-    "primaryKey": "entityId"
-  },
-  "coordinate-supply-or-equipment": {
-    "objectType": "SupplyProcurement",
-    "primaryKey": "entityId"
-  },
-  "resolve-compliance-concern": {
-    "objectType": "ComplianceConcern",
-    "primaryKey": "entityId"
-  },
-  "register-operator-profile": {
-    "objectType": "OperatorProfile",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco6224CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

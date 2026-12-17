@@ -1,6 +1,6 @@
-export { ComplianceConcern } from './objects/ComplianceConcern.js';
-export { EquipmentItem } from './objects/EquipmentItem.js';
-export { GovernorPolicy } from './objects/GovernorPolicy.js';
-export { HarvestRecord } from './objects/HarvestRecord.js';
-export { OperatorProfile } from './objects/OperatorProfile.js';
-export { SupplyProcurement } from './objects/SupplyProcurement.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco6224ConceptNode } from './objects/Isco6224ConceptNode.js';
+export { Isco6224CrosswalkEdge } from './objects/Isco6224CrosswalkEdge.js';
+export { Isco6224Receipt } from './objects/Isco6224Receipt.js';
+export { Isco6224SchemeEntry } from './objects/Isco6224SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
